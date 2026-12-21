@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="İleri Ağ Teknolojileri - Ağ Cihazları Envanter Takip Sistemi">
+    <meta name="keywords" content="Ağ Cihazları, Envanter, Router, Switch, Firewall, IP, MAC">
+    <meta name="author" content="Sude Zeynep Kınahasan, İrem Karadeniz">
+    <title>Ağ Cihazları Envanter Takip Sistemi</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="sayfayiBaslat()">
+
+    <header class="ust-baslik">
+        <div class="kapsayici">
+            <h1><i class="fa fa-sitemap"></i> Ağ Cihazları Envanter Takip Sistemi</h1>
+            <p class="alt-baslik"> İleri Ağ Teknolojileri Proje Ödevi</p>
+            <nav class="menu">
+                <a href="#ozet"><i class="fa fa-bar-chart"></i> Özet</a>
+                <a href="#cihaz-ekle"><i class="fa fa-plus-circle"></i> Cihaz Ekle</a>
+                <a href="#envanter"><i class="fa fa-server"></i> Envanter Listesi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="kapsayici">
+
+        <section id="ozet" class="bolum">
+            <h2><i class="fa fa-dashboard"></i> Ağ Envanter Özeti</h2>
+            <div class="ozet-kutular">
+                <div class="kart kart-mavi">
+                    <i class="fa fa-cubes fa-2x"></i>
+                    <h3>Toplam Cihaz</h3>
+                    <p id="toplamSayi" class="sayi">0</p>
+                </div>
+                <div class="kart kart-yesil">
+                    <i class="fa fa-check-circle fa-2x"></i>
+                    <h3>Aktif Cihaz</h3>
+                    <p id="aktifSayi" class="sayi">0</p>
+                </div>
+                <div class="kart kart-kirmizi">
+                    <i class="fa fa-times-circle fa-2x"></i>
+                    <h3>Pasif Cihaz</h3>
+                    <p id="pasifSayi" class="sayi">0</p>
+                </div>
+                <div class="kart kart-turuncu">
+                    <i class="fa fa-shield fa-2x"></i>
+                    <h3>DMZ / Dış Ağ</h3>
+                    <p id="dmzSayi" class="sayi">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cihaz-ekle" class="bolum">
+            <h2><i class="fa fa-plus-square"></i> Yeni Ağ Cihazı Ekle</h2>
+            <form id="cihazFormu" class="form-kutusu">
+                <div class="form-satir">
+                    <div class="form-grup">
+                        <label for="cihazAdi">Cihaz Adı / Modeli:</label>
+                        <input type="text" id="cihazAdi" placeholder="Örn: Cisco Catalyst 2960">
+                    </div>
+                    <div class="form-grup">
+                        <label for="cihazTuru">Cihaz Türü (Ara / Uç Cihaz):</label>
+                        <select id="cihazTuru">
+                            <option value="Router">Router (Yönlendirici)</option>
+                            <option value="Switch">Switch (Anahtar)</option>
+                            <option value="Access Point">Access Point (Erişim Noktası)</option>
+                            <option value="Firewall">Firewall (Güvenlik Duvarı)</option>
+                            <option value="Hub">Hub</option>
+                            <option value="Bridge">Bridge (Köprü)</option>
+                            <option value="Gateway">Gateway (Ağ Geçidi)</option>
+                            <option value="Uç Cihaz">Uç Cihaz (PC / Sunucu / Yazıcı)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-satir">
+                    <div class="form-grup">
+                        <label for="ipAdresi">IPv4 Adresi (32-bit):</label>
+                        <input type="text" id="ipAdresi" placeholder="Örn: 192.168.1.1">
+                    </div>
+                    <div class="form-grup">
+                        <label for="macAdresi">MAC Adresi (48-bit):</label>
+                        <input type="text" id="macAdresi" placeholder="Örn: 01:22:45:99:89:AF">
+                    </div>
+                </div>
+
+                <div class="form-satir">
+                    <div class="form-grup">
+                        <label for="osiKatmani">Çalıştığı OSI Katmanı:</label>
+                        <select id="osiKatmani">
+                            <option value="Katman 1 - Fiziksel">Katman 1 - Fiziksel</option>
+                            <option value="Katman 2 - Veri Bağlantı">Katman 2 - Veri Bağlantı (MAC)</option>
+                            <option value="Katman 3 - Ağ" selected>Katman 3 - Ağ (IP)</option>
+                            <option value="Katman 4 - Taşıma">Katman 4 - Taşıma (TCP/UDP)</option>
+                            <option value="Katman 5 - Oturum">Katman 5 - Oturum</option>
+                            <option value="Katman 6 - Sunum">Katman 6 - Sunum</option>
+                            <option value="Katman 7 - Uygulama">Katman 7 - Uygulama</option>
+                        </select>
+                    </div>
+                    <div class="form-grup">
+                        <label for="agBolgesi">Ağ Bölgesi / Topoloji:</label>
+                        <select id="agBolgesi">
+                            <option value="LAN">LAN (Yerel Alan Ağı)</option>
+                            <option value="WLAN">WLAN (Kablosuz Ağ)</option>
+                            <option value="DMZ">DMZ (Savunmasız Bölge)</option>
+                            <option value="WAN">WAN (Geniş Alan Ağı)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-satir">
+                    <div class="form-grup">
+                        <label>Cihaz Durumu:</label>
+                        <div class="radyo-grup">
+                            <input type="radio" id="durumAktif" name="cihazDurumu" value="Aktif" checked>
+                            <label for="durumAktif">Aktif</label>
+                            <input type="radio" id="durumPasif" name="cihazDurumu" value="Pasif">
+                            <label for="durumPasif">Pasif</label>
+                        </div>
+                    </div>
+                    <div class="form-grup">
+                        <label for="portNot">Port / Kablo Ortamı Notu:</label>
+                        <textarea id="portNot" rows="2" placeholder="Örn: 24x RJ-45 Gigabit, Fiber Uplink, K-PC LAB2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-butonlar">
+                    <button type="button" class="btn btn-ekle" onclick="cihazEkle()">
+                        <i class="fa fa-save"></i> Envantere Ekle
+                    </button>
+                    <button type="reset" class="btn btn-temizle">
+                        <i class="fa fa-eraser"></i> Formu Temizle
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section id="envanter" class="bolum">
+            <h2><i class="fa fa-list-alt"></i> Ağ Cihazları Envanter Listesi</h2>
+
+            <div class="filtre-alani">
+                <input type="text" id="aramaKutusu" onkeyup="envanteriListele()" placeholder="Cihaz adı, IP veya MAC adresi ara...">
+                <select id="turFiltre" onchange="envanteriListele()">
+                    <option value="Tumu">Tüm Cihaz Türleri</option>
+                    <option value="Router">Router</option>
+                    <option value="Switch">Switch</option>
+                    <option value="Access Point">Access Point</option>
+                    <option value="Firewall">Firewall</option>
+                    <option value="Hub">Hub</option>
+                    <option value="Bridge">Bridge</option>
+                    <option value="Gateway">Gateway</option>
+                    <option value="Uç Cihaz">Uç Cihaz</option>
+                </select>
+                <select id="durumFiltre" onchange="envanteriListele()">
+                    <option value="Tumu">Tüm Durumlar</option>
+                    <option value="Aktif">Sadece Aktif</option>
+                    <option value="Pasif">Sadece Pasif</option>
+                </select>
+                <button type="button" class="btn btn-sifirla" onclick="varsayilanaDon()">
+                    <i class="fa fa-refresh"></i> Örnek Verileri Yükle
+                </button>
+            </div>
+
+            <div class="tablo-kapsayici">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cihaz Adı</th>
+                            <th>Türü</th>
+                            <th>OSI Katmanı</th>
+                            <th>IPv4 Adresi</th>
+                            <th>MAC Adresi</th>
+                            <th>Bölge</th>
+                            <th>Not</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="envanterTablosu">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="topoloji" class="bolum">
+            <h2><i class="fa fa-share-alt"></i> Örnek Ağ Topolojisi</h2>
+            <p>Envanterdeki cihazların WAN, DMZ ve LAN üzerindeki mantıksal yerleşimi:</p>
+            <img src="images/topoloji.jpg" alt="Örnek Ağ Topolojisi" class="topoloji-resim">
+        </section>
+    </main>
+
+    <footer class="alt-bilgi">
+        <p>İstanbul Nişantaşı Üniversitesi MYO – İnternet ve Ağ Teknolojileri Programı </p>
+        <p>Sude Zeynep Kınahasan - 20251011701 &amp; İrem Karadeniz - 20251011705</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
